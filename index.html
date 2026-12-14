@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Краткий интерактивный конспект лекции №8: профессия фронтенд-разработчика — роли, фреймворки, интернет, рендеринг, данные, ошибки, публикация, карьера и план на 90 дней.">
+<title>Лекция 08 · Профессия фронтенд-разработчика</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="particles" id="particles"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#hero" aria-label="Лекция 08, на главную">
+    <span class="brand-mark">08</span>
+    <span class="brand-text"><b>FRONTEND COURSE</b><span>Профессия и карьера</span></span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Разделы лекции">
+    <a href="#map">Карта</a>
+    <a href="#frameworks">Фреймворки</a>
+    <a href="#internet">Интернет</a>
+    <a href="#rendering">Рендеринг</a>
+    <a href="#data">Данные</a>
+    <a href="#errors">Ошибки</a>
+    <a href="#publish">Публикация</a>
+    <a href="#career">Карьера</a>
+    <a href="#portfolio">Портфолио</a>
+    <a href="#quiz">Тест</a>
+    <a class="nav-cta" href="#plan">План 90 дней</a>
+  </nav>
+  <div class="progress-line" id="progressLine"></div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Лекция 08 · Финальный модуль</span>
+      <h1>Кем стать во <span class="grad-text">фронтенде</span> и как туда добраться</h1>
+      <p class="lead">Вы уже умеете верстать, оживлять интерфейсы и публиковать сайты. Теперь сложим эти навыки в профессию: роли, инструменты и путь от Junior до Senior.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#map">Начать лекцию <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#quiz">Проверить знания</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>6</b><span>направлений роста</span></div>
+        <div class="stat"><b>4</b><span>уровня карьеры</span></div>
+        <div class="stat"><b>90</b><span>дней до портфолио</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot r"></span><span class="dot a"></span><span class="dot g"></span>
+          <span class="terminal-title">career-path.js</span>
+        </div>
+        <div class="terminal-body" aria-label="Пример кода карьерного пути">
+          <div class="tline"><span class="tc">// что дальше после основ?</span></div>
+          <div class="tline"><span class="tk">const</span> <span class="tf">developer</span> = {</div>
+          <div class="tline">&nbsp;&nbsp;foundation: [<span class="ts">'HTML'</span>, <span class="ts">'CSS'</span>, <span class="ts">'JS'</span>],</div>
+          <div class="tline">&nbsp;&nbsp;next: <span class="ts">'framework + real projects'</span>,</div>
+          <div class="tline">&nbsp;&nbsp;goal: <span class="ts">'уверенный Junior+'</span>,</div>
+          <div class="tline">&nbsp;&nbsp;mindset: <span class="ts">'учиться каждый день'</span></div>
+          <div class="tline">}; <span class="cursor"></span></div>
+        </div>
+      </div>
+      <p class="hero-note"><b>Главная мысль:</b> фреймворки приходят и уходят, а сильная база HTML, CSS и JavaScript остаётся с вами навсегда.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАРТА ПРОФЕССИИ ============ -->
+<section id="map">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 · Карта профессии</span>
+      <h2>Шесть дорог, которые начинаются с одной базы</h2>
+      <p class="lead">Фронтенд — не одна должность, а семейство ролей. Выберите направление, чтобы увидеть навыки и порог входа.</p>
+    </div>
+    <div class="spec-layout">
+      <div class="spec-list reveal" id="specList" role="tablist" aria-label="Направления во фронтенде"></div>
+      <article class="card spec-detail reveal" id="specDetail" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ФРЕЙМВОРКИ ============ -->
+<section id="frameworks">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">02 · Лаборатория фреймворков</span>
+      <h2>Один компонент — четыре способа мышления</h2>
+      <p class="lead">Фреймворк не заменяет JavaScript — он организует код: компоненты, состояние, повторное использование. Переключите подход и сравните.</p>
+    </div>
+    <div class="lab">
+      <div class="card reveal">
+        <div class="tabs" id="fwTabs" role="tablist" aria-label="Фреймворки"></div>
+        <div class="framework-info" id="fwInfo"></div>
+        <div class="code-panel">
+          <div class="code-head"><span id="codeFile">button.js</span><button class="copy-btn" id="copyCode" type="button">Скопировать код</button></div>
+          <pre id="codeOut" aria-live="polite"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ИНТЕРНЕТ ============ -->
+<section id="internet">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 · Интернет</span>
+      <h2>Что происходит, когда мы вводим адрес сайта</h2>
+      <p class="lead">Сервер — компьютер, который работает 24/7 и доступен из интернета. «Опубликовать сайт» = положить файлы на чужой сервер, доступный всем.</p>
+    </div>
+
+    <div class="lesson reveal">
+      <h3>Путь запроса — 7 шагов</h3>
+      <ol class="step-list">
+        <li>Вводим: <code class="ci">my-site.netlify.app</code></li>
+        <li>Браузер спрашивает DNS-сервер: «Какой IP-адрес у этого домена?»</li>
+        <li>DNS отвечает: «104.198.14.52»</li>
+        <li>Браузер отправляет HTTP-запрос: <code class="ci">GET /</code></li>
+        <li>Сервер отвечает: <code class="ci">200 OK + index.html</code></li>
+        <li>Браузер находит <code class="ci">&lt;link&gt;</code> и <code class="ci">&lt;script&gt;</code>, скачивает стили и скрипты</li>
+        <li>Страница отрисована на экране</li>
+      </ol>
+
+      <h3 style="margin-top:26px">Участники процесса</h3>
+      <ul class="fact-list">
+        <li><b>Клиент (браузер)</b><span>Запрашивает и отображает — Посетитель библиотеки</span></li>
+        <li><b>Сервер</b><span>Хранит файлы и отдаёт их — Библиотекарь</span></li>
+        <li><b>DNS</b><span>Переводит домен в IP-адрес — Телефонная книга</span></li>
+        <li><b>Провайдер</b><span>Даёт доступ в интернет — Дорога до библиотеки</span></li>
+      </ul>
+
+      <h3 style="margin-top:26px">Анатомия URL</h3>
+      <p>Разберём адрес по частям: <code class="ci">https://my-site.netlify.app/projects/web.html?lang=ru#skills</code></p>
+      <ul class="fact-list">
+        <li><b>Протокол</b><span>Способ передачи данных — <code class="ci">https://</code></span></li>
+        <li><b>Домен</b><span>Имя сайта — <code class="ci">my-site.netlify.app</code></span></li>
+        <li><b>Путь</b><span>Папки на сервере — <code class="ci">/projects/</code></span></li>
+        <li><b>Файл</b><span>Конкретная страница — <code class="ci">web.html</code></span></li>
+        <li><b>Параметры</b><span>Данные для страницы после <code class="ci">?</code> — <code class="ci">?lang=ru</code></span></li>
+        <li><b>Якорь</b><span>Место на странице после <code class="ci">#</code> — <code class="ci">#skills</code></span></li>
+      </ul>
+      <p class="note"><b>DNS</b> — «телефонная книга» интернета: переводит понятное имя домена в числовой IP-адрес сервера. Проверить любую пару можно на <b>dnschecker.org</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ РЕНДЕРИНГ ============ -->
+<section id="rendering">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 · Рендеринг</span>
+      <h2>Как браузер рисует страницу</h2>
+      <p class="lead">Браузер читает HTML, скачивает стили и скрипты — и только потом отрисовывает страницу.</p>
+    </div>
+
+    <div class="lesson reveal">
+      <h3>Скелет HTML-страницы</h3>
+      <pre class="lesson-pre">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Заголовок вкладки&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- видимое содержимое --&gt;
+    &lt;script src="js/script.js" defer&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+
+      <ul class="fact-list">
+        <li><b><code class="ci">&lt;head&gt;</code></b><span>Служебная информация: кодировка, заголовок, стили. Не видна пользователю.</span></li>
+        <li><b><code class="ci">&lt;meta charset="UTF-8"&gt;</code></b><span>Кодировка — без неё будут «кракозябры» вместо кириллицы.</span></li>
+        <li><b><code class="ci">&lt;meta name="viewport"&gt;</code></b><span>Корректное отображение на мобильных устройствах.</span></li>
+        <li><b><code class="ci">&lt;title&gt;</code></b><span>Текст во вкладке браузера и в результатах поиска.</span></li>
+        <li><b><code class="ci">&lt;body&gt;</code></b><span>Всё видимое содержимое страницы.</span></li>
+      </ul>
+      <p class="note">Одиночные (пустые) теги не имеют закрывающего тега: <span class="ci">&lt;br&gt;</span>, <span class="ci">&lt;hr&gt;</span>, <span class="ci">&lt;img&gt;</span>, <span class="ci">&lt;input&gt;</span>, <span class="ci">&lt;meta&gt;</span>, <span class="ci">&lt;link&gt;</span>.</p>
+
+      <h3 style="margin-top:26px">Правила вложенности</h3>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-head"><span>Неправильно</span></div>
+          <pre class="lesson-pre">&lt;p&gt;&lt;strong&gt;&lt;em&gt;текст&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+                     ↑ теги перекрывают друг друга</pre>
+        </div>
+        <div class="code-panel">
+          <div class="code-head"><span>Правильно</span></div>
+          <pre class="lesson-pre">&lt;p&gt;&lt;strong&gt;жирный&lt;/strong&gt;
+  и &lt;em&gt;курсив&lt;/em&gt;&lt;/p&gt;</pre>
+        </div>
+      </div>
+
+      <h3 style="margin-top:26px">Атрибуты картинки</h3>
+      <ul class="fact-list">
+        <li><b><code class="ci">src</code></b><span>Путь к файлу изображения.</span></li>
+        <li><b><code class="ci">alt</code></b><span>Обязательный альтернативный текст! Показывается, если картинка не загрузилась.</span></li>
+        <li><b><code class="ci">width</code> / <code class="ci">height</code></b><span>Размер в пикселях — резервируют место до загрузки.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ДАННЫЕ ============ -->
+<section id="data">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">05 · Данные</span>
+      <h2>JavaScript: поведение страницы и работа с данными</h2>
+      <p class="lead">JS выполняется в браузере и оживляет страницу: реагирует на действия пользователя, меняет разметку и стили, загружает данные с сервера.</p>
+    </div>
+
+    <div class="lesson reveal">
+      <p class="note"><b>«Три кита» веб-страницы:</b> HTML — структура, CSS — оформление, JS — поведение. Скрипт подключают внешним файлом: <span class="ci">&lt;script src="js/script.js" defer&gt;&lt;/script&gt;</span> — defer выполняет его после загрузки HTML.</p>
+
+      <h3>Переменные: const и let</h3>
+      <pre class="lesson-pre">let age = 20;          // можно менять
+age = 67;
+
+const name = "Артур";  // константа, менять нельзя
+name = "Курсив";       // ошибка</pre>
+      <p class="note"><b>Правило:</b> всегда начинайте с <b>const</b> — переходите на <b>let</b> только если значение действительно будет меняться.</p>
+
+      <h3 style="margin-top:22px">Типы данных</h3>
+      <pre class="lesson-pre">const text = "Сай байна";     // строка
+const number = 67;            // число
+const isActive = true;        // логический (true/false)
+let notSet;                   // undefined — ничего не задано
+
+const user = { name: "Артур", age: 52 };  // объект
+user.name;                    // "Артур"
+
+const skills = ["HTML", "CSS", "JS"];     // массив
+skills[0];                    // "HTML"
+skills.length;                // 3</pre>
+
+      <h3 style="margin-top:26px">Шаблонные строки</h3>
+      <pre class="lesson-pre">const name = "Ардан";
+const age = 25;
+
+// старый способ (не рекомендуется)
+const msg1 = "Йоу, " + name + "! Тебе " + age + " лет";
+
+// современный способ
+const msg2 = `Йоу, ${name}! Тебе ${age} лет.`;</pre>
+
+      <h3 style="margin-top:26px">Вывод в консоль — главный инструмент отладки</h3>
+      <pre class="lesson-pre">console.log("Проверка:", 2 + 2);
+console.log(skills);</pre>
+
+      <h3 style="margin-top:26px">Условия</h3>
+      <pre class="lesson-pre">const hour = 14;
+
+if (hour &lt; 12) {
+  console.log("Всем боброе утро =)");
+} else if (hour &lt; 18) {
+  console.log("Всем бобрый день =P");
+} else {
+  console.log("Всем бобрый вечер =/");
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОШИБКИ ============ -->
+<section id="errors">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">06 · Ошибки</span>
+      <h2>Коды состояния и типичные проблемы</h2>
+      <p class="lead">Умение читать коды ответов сервера — первый навык отладки.</p>
+    </div>
+
+    <div class="lesson reveal">
+      <h3>Коды состояния HTTP</h3>
+      <ul class="fact-list">
+        <li><b>200</b><span>OK, всё успешно — обычное открытие страницы</span></li>
+        <li><b>301 / 302</b><span>Перенаправление — редирект на HTTPS</span></li>
+        <li><b>404</b><span>Страница не найдена — опечатка в адресе, файл удалён</span></li>
+        <li><b>403</b><span>Доступ запрещён — нет прав</span></li>
+        <li><b>500</b><span>Ошибка сервера — сервер упал, подождите и повторите</span></li>
+      </ul>
+
+      <h3 style="margin-top:26px">Типичные проблемы и решения</h3>
+      <ul class="fact-list">
+        <li><b>404</b><span>Проверьте путь к файлу: регистр букв, опечатки, нужная папка.</span></li>
+        <li><b>Без стилей</b><span>Неверный путь в <code class="ci">&lt;link href="..."&gt;</code> — смотрите вкладку Network в DevTools.</span></li>
+        <li><b>Картинки</b><span>Неверный относительный путь (регистр важен!) или файл не загружен.</span></li>
+        <li><b>Кэш</b><span>Изменения не видны — обновите с очисткой кэша: <b>Ctrl + F5</b> (Windows) или <b>Cmd + Shift + R</b> (Mac).</span></li>
+        <li><b>Валидация</b><span>Форма не отправляется: незаполненные обязательные поля. Браузер блокирует — это нормально.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПУБЛИКАЦИЯ ============ -->
+<section id="publish">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">07 · Публикация</span>
+      <h2>Из компьютера в интернет</h2>
+      <p class="lead">Наш случай — статический сайт: браузер просто скачивает файлы. Для него идеальны бесплатные статические хостинги.</p>
+    </div>
+
+    <div class="lesson reveal">
+      <h3>Бесплатные статические хостинги</h3>
+      <ul class="fact-list">
+        <li><b>Netlify</b><span>Публикация перетаскиванием папки, свой поддомен <code class="ci">.netlify.app</code></span></li>
+        <li><b>GitHub Pages</b><span>Публикация из репозитория кода, поддомен <code class="ci">.github.io</code></span></li>
+        <li><b>Vercel</b><span>Похож на Netlify, популярен у разработчиков</span></li>
+        <li><b>Cloudflare Pages</b><span>Быстрая доставка по миру</span></li>
+      </ul>
+
+      <p class="note"><b>HTTPS</b> — тот же HTTP, но с шифрованием (SSL-сертификат). Сертификаты Let's Encrypt бесплатны, и все хостинги из списка ставят их автоматически.</p>
+
+      <h3 style="margin-top:26px">Обновление сайта и основы Git</h3>
+      <pre class="lesson-pre">git init                  # создать репозиторий (один раз)
+git add .                 # добавить файлы к коммиту
+git commit -m "Первая версия сайта"
+git push                  # отправить на сервер — сайт обновится</pre>
+
+      <p class="note"><b>Доступность (a11y)</b> — сайт для всех: alt у картинок, семантические теги (<code class="ci">nav</code>, <code class="ci">main</code>, <code class="ci">button</code>), контраст, работа с клавиатуры, <code class="ci">label</code> у полей форм. <b>SEO</b> — сайт для поиска: осмысленные заголовки и понятные ссылки.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАРЬЕРА ============ -->
+<section id="career">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">08 · Карьерная лестница</span>
+      <h2>Junior → Middle → Senior → Lead</h2>
+      <p class="lead">Уровни отличаются не годами, а степенью самостоятельности и влияния на продукт.</p>
+    </div>
+    <div class="ladder reveal" id="ladder" role="tablist" aria-label="Уровни карьеры"></div>
+    <div class="career-detail reveal">
+      <article class="card" id="careerCard" aria-live="polite"></article>
+      <aside class="salary" aria-live="polite">
+        <h4>Ориентир по доходу</h4>
+        <div class="salary-band"><span class="salary-marker" id="salaryMarker"></span></div>
+        <div class="salary-labels"><span>старт</span><span>рост</span><span>экспертиза</span></div>
+        <div class="salary-value" id="salaryValue"></div>
+        <p class="salary-note">Ориентиры условные и зависят от рынка, города и компании — карта, а не обещание.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОРТФОЛИО ============ -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">09 · Портфолио</span>
+      <h2>Не количество проектов, а качество решений</h2>
+      <p class="lead">Работодателю важно увидеть, как вы думаете: структура кода, доступность, состояние загрузки и ошибок, живое демо и понятный README.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="idea-box reveal">
+        <span class="badge lime">Генератор идей</span>
+        <h3 id="ideaTitle">Дашборд привычек с фильтрами</h3>
+        <p id="ideaDesc">Пользователь отмечает прогресс, фильтрует записи по неделям и видит статистику. Данные сохраняются в localStorage, есть пустое состояние и подтверждение удаления.</p>
+        <div class="idea-stack" id="ideaStack"></div>
+        <button class="btn btn-primary" id="newIdea" type="button">Новая идея <span aria-hidden="true">↻</span></button>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin-bottom:16px">Чек-лист сильного проекта</h3>
+        <div class="checklist" id="portfolioChecklist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ТЕСТ ============ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center">
+      <span class="eyebrow" style="justify-content:center">10 · Проверка знаний</span>
+      <h2>Тест по курсу: 10 вопросов</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Отвечайте и сразу читайте объяснение.</p>
+    </div>
+    <div class="quiz-shell reveal">
+      <div class="quiz-top">
+        <span class="quiz-count" id="quizCount">Вопрос 1 / 10</span>
+        <div class="quiz-progress"><i id="quizBar"></i></div>
+        <span class="quiz-count" id="quizScore">Верно: 0</span>
+      </div>
+      <article class="card quiz-card" id="quizCard" aria-live="polite"></article>
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" id="quizRestart" type="button">Начать заново</button>
+        <button class="btn btn-primary" id="quizNext" type="button" disabled>Следующий вопрос →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПЛАН ============ -->
+<section id="plan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">11 · План развития</span>
+      <h2>90 дней до уверенного Junior</h2>
+      <p class="lead">Отмечайте выполненное — прогресс сохраняется в браузере.</p>
+    </div>
+    <div class="plan-grid reveal" id="planGrid"></div>
+    <div class="card plan-summary reveal">
+      <div>
+        <h3>Общий прогресс</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin-top:4px">Пройдено <span id="planDone">0</span> из <span id="planTotal">0</span> задач</p>
+        <div class="plan-bar"><i id="planBar"></i></div>
+      </div>
+      <div style="text-align:right">
+        <div class="plan-pct" id="planPct">0%</div>
+        <div class="plan-actions" style="margin-top:12px;justify-content:flex-end">
+          <button class="mini-btn" id="planReset" type="button">Сбросить</button>
+          <button class="mini-btn accent" id="planExport" type="button">Скачать план</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p><b style="color:var(--text)">Лекция 08 · Профессия фронтенд-разработчика</b></p>
+      <p style="margin-top:6px">Краткий интерактивный конспект: роли, фреймворки, интернет, рендеринг, данные, ошибки, публикация, карьера, тест и план на 90 дней.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#hero">В начало</a>
+      <a href="#quiz">Тест</a>
+      <a href="#plan">План</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
